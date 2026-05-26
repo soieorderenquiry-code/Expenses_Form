@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "build": {
+    "env": {
+      "NODE_ENV": "production"
+    }
+  },
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci",
+  "builds": [
+    {
+      "src": "api/index.ts",
+      "use": "@vercel/node",
+      "config": {
+        "maxDuration": 30
+      }
+    },
+    {
+      "src": "dist/**/*",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "^/api(/.*)?$",
+      "dest": "api/index.ts"
+    },
+    {
+      "src": "^/(?!api/).*$",
+      "dest": "dist/index.html"
+    },
+    {
+      "src": "^/(.*)$",
+      "dest": "dist/$1"
+    }
+  ]
+}
